@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap">
+<style>
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+body{margin:0;-webkit-font-smoothing:antialiased;}
+</style>
+</helmet>
+
+<div style="background:radial-gradient(ellipse 900px 500px at 50% 0%,#141414 0%,#000000 62%);color:#F3EFE6;font-family:'Poppins',sans-serif;min-height:100vh;">
+  <div style="max-width:640px;margin:0 auto;padding:{{ topPadding }} 0 6rem;min-height:100vh;box-sizing:border-box;">
+
+    <sc-if value="{{ showCrumb }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:0.08em;color:#B5B5AE;margin:0 1.5rem 1.75rem;animation:fadeUp {{ animMs }}ms ease both;">
+        <a href="#" onClick="{{ goMain }}" style="color:#B5B5AE;text-decoration:none;cursor:pointer;">MENU</a>
+        <sc-if value="{{ crumbCategory }}" hint-placeholder-val="{{ false }}">
+          <span style="opacity:0.4;">/</span>
+          <a href="#" onClick="{{ goCrumbCategory }}" style="color:{{ crumbCategoryColor }};text-decoration:none;cursor:pointer;">{{ crumbCategory }}</a>
+        </sc-if>
+        <sc-if value="{{ crumbFilter }}" hint-placeholder-val="{{ false }}">
+          <span style="opacity:0.4;">/</span>
+          <span style="color:#FFFFFF;">{{ crumbFilter }}</span>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMain }}" hint-placeholder-val="{{ true }}">
+      <div style="animation:fadeUp {{ animMs }}ms ease both;padding:0 1.5rem;">
+        <div style="text-align:center;padding-top:2.5rem;">
+          <div style="font-size:11px;letter-spacing:0.4em;color:#8A8A85;text-transform:uppercase;">MENU</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:36px;color:#FFFFFF;margin-top:12px;">Machim</div>
+          <div style="font-size:12.5px;color:#B5B5AE;margin-top:8px;letter-spacing:0.02em;">무엇을 드시겠어요</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:2.75rem;">
+          <a href="#" onClick="{{ goWhiskey }}" style="position:relative;aspect-ratio:3/4;overflow:hidden;text-decoration:none;color:#F3EFE6;display:block;border-radius:3px;border:1px solid rgba(255,255,255,0.28);cursor:pointer;box-shadow:0 12px 28px -14px rgba(0,0,0,0.7);transition:border-color .25s,transform .25s;" style-hover="border-color:rgba(255,255,255,0.7);transform:translateY(-2px);">
+            <div style="position:absolute;inset:0;">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="tile-whiskey" shape="rect" placeholder="위스키 병 사진" style="width:100%;height:100%;" hint-size="100%,100%"></x-import>
+            </div>
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,9,0) 38%,rgba(10,10,9,0.94) 100%);pointer-events:none;"></div>
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:1.2rem 1.1rem;pointer-events:none;">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;letter-spacing:0.06em;">WHISKEY</div>
+              <div style="font-size:10.5px;color:#FFFFFF;margin-top:5px;letter-spacing:0.04em;">싱글몰트 · 버번 · 블렌디드</div>
+            </div>
+          </a>
+          <a href="#" onClick="{{ goCocktail }}" style="position:relative;aspect-ratio:3/4;overflow:hidden;text-decoration:none;color:#F3EFE6;display:block;border-radius:3px;border:1px solid rgba(255,255,255,0.28);cursor:pointer;box-shadow:0 12px 28px -14px rgba(0,0,0,0.7);transition:border-color .25s,transform .25s;" style-hover="border-color:rgba(255,255,255,0.7);transform:translateY(-2px);">
+            <div style="position:absolute;inset:0;">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="tile-cocktail" shape="rect" placeholder="칵테일 잔 사진" style="width:100%;height:100%;" hint-size="100%,100%"></x-import>
+            </div>
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,9,0) 38%,rgba(10,10,9,0.94) 100%);pointer-events:none;"></div>
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:1.2rem 1.1rem;pointer-events:none;">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;letter-spacing:0.06em;">COCKTAIL</div>
+              <div style="font-size:10.5px;color:#FFFFFF;margin-top:5px;letter-spacing:0.04em;">클래식 · 시그니처</div>
+            </div>
+          </a>
+        </div>
+
+        <div style="text-align:center;margin-top:2.5rem;font-size:10.5px;color:#5A5A55;letter-spacing:0.06em;">
+          카테고리를 선택하면 취향 필터로 이동합니다
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isFilter }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:fadeUp {{ animMs }}ms ease both;">
+        <div style="position:relative;height:172px;margin:0 1.5rem 1.75rem;border-radius:3px;border:1px solid rgba(255,255,255,0.28);overflow:hidden;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="banner-{{ categoryKey }}" shape="rect" placeholder="{{ bannerPlaceholder }}" style="width:100%;height:100%;" hint-size="100%,172px"></x-import>
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,9,0.1) 0%,rgba(10,10,9,0.92) 100%);pointer-events:none;"></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem 1.15rem;pointer-events:none;">
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:#FFFFFF;letter-spacing:0.04em;">어떤 스타일을 찾으세요</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;letter-spacing:0.05em;margin-top:4px;">{{ categoryTitle }}</div>
+          </div>
+        </div>
+        <div style="padding:0 1.5rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <sc-for list="{{ activeFilters }}" as="f" hint-placeholder-count="4">
+              <a href="#" onClick="{{ f.select }}" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:1.4rem 1.15rem;border-radius:3px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.015);text-decoration:none;color:#F3EFE6;cursor:pointer;transition:border-color .2s,background .2s,transform .2s;" style-hover="border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.055);transform:translateY(-2px);">
+                <sc-if value="{{ f.ic0 }}" hint-placeholder-val="{{ false }}">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.3"><path d="M12 2C12 2 5.5 10.5 5.5 15.3A6.5 6.5 0 0 0 12 21.8a6.5 6.5 0 0 0 6.5-6.5C18.5 10.5 12 2 12 2Z"/></svg>
+                </sc-if>
+                <sc-if value="{{ f.ic1 }}" hint-placeholder-val="{{ false }}">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.3"><path d="M12 22c4-.5 6-3.3 6-6.7 0-3-2-4.7-3-6.8-.5 1.6-1.4 2.4-2.2 2.2C13.6 8.3 13.8 5 11.5 2c.2 3-1.7 4.4-3.3 6.6C6.8 10.5 6 12.3 6 14.6 6 18.6 8.6 21.6 12 22Z"/></svg>
+                </sc-if>
+                <sc-if value="{{ f.ic2 }}" hint-placeholder-val="{{ false }}">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.3"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11M2 12h20M6 3.5l12 17M18 3.5L6 20.5"/></svg>
+                </sc-if>
+                <sc-if value="{{ f.ic3 }}" hint-placeholder-val="{{ false }}">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.3"><path d="M3 15c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0M3 9c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/></svg>
+                </sc-if>
+                <div>
+                  <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;line-height:1.2;">{{ f.name }}</div>
+                  <div style="font-size:10px;letter-spacing:0.06em;color:#B5B5AE;margin-top:4px;">{{ f.en }}</div>
+                </div>
+                <span style="position:absolute;top:1.1rem;right:1.1rem;font-size:12px;color:#FFFFFF;opacity:0.75;">→</span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:fadeUp {{ animMs }}ms ease both;padding:0 1.5rem;">
+        <div style="margin:0.5rem 0 1.4rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;">{{ currentFilter.name }}</div>
+          <div style="font-size:11.5px;color:#B5B5AE;margin-top:4px;letter-spacing:0.02em;">
+            <sc-if value="{{ showEnglishSubtitle }}" hint-placeholder-val="{{ true }}">{{ currentFilter.en }} · </sc-if>{{ itemCount }}종
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:{{ cardGap }};">
+          <sc-for list="{{ currentFilter.items }}" as="d" hint-placeholder-count="3">
+            <div style="display:flex;justify-content:space-between;gap:16px;padding:{{ rowPadding }} 1.2rem;border-radius:3px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.018);">
+              <div style="flex:1;">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+                  <div style="font-size:16.5px;font-weight:500;">{{ d.name }}</div>
+                  <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#FFFFFF;white-space:nowrap;">{{ d.price }}</div>
+                </div>
+                <div style="font-size:12.5px;color:#B5B5AE;margin-top:5px;">{{ d.info }}</div>
+                <div style="display:flex;gap:22px;margin-top:11px;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:9px;letter-spacing:0.08em;color:#7E7E78;width:42px;">{{ currentFilter.trait1 }}</span>
+                    <div style="display:flex;gap:3px;">
+                      <sc-for list="{{ d.bars1 }}" as="seg" hint-placeholder-count="4">
+                        <span style="width:13px;height:3px;border-radius:2px;background:{{ seg.color }};display:inline-block;"></span>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:9px;letter-spacing:0.08em;color:#7E7E78;width:42px;">{{ currentFilter.trait2 }}</span>
+                    <div style="display:flex;gap:3px;">
+                      <sc-for list="{{ d.bars2 }}" as="seg" hint-placeholder-count="4">
+                        <span style="width:13px;height:3px;border-radius:2px;background:{{ seg.color }};display:inline-block;"></span>
+                      </sc-for>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;listDensity&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;comfortable&quot;, &quot;options&quot;: [&quot;comfortable&quot;, &quot;compact&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Layout&quot; },
+  &quot;showEnglishSubtitle&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Layout&quot; },
+  &quot;transitionSpeed&quot;: { &quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 220, &quot;min&quot;: 0, &quot;max&quot;: 500, &quot;step&quot;: 20, &quot;unit&quot;: &quot;ms&quot;, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Motion&quot; }
+}">
+const GOLD = '#FFFFFF';
+const MUTED = 'rgba(255,255,255,0.16)';
+const bars = (level) => Array.from({length:4}, (_,i)=>({ color: i < level ? GOLD : MUTED }));
+
+const MENU = {
+  whiskey: {
+    title: 'WHISKEY',
+    filters: [
+      { key:'sweet-heavy', name:'달고 묵직한', en:'Sweet & Heavy', trait1:'SWEET', trait2:'BODY', icon:0, items:[
+        { name:'메이커스 마크 46', info:'카라멜, 바닐라 노트 · 47% ABV', price:'₩14,000', l1:4, l2:3 },
+        { name:'포 로지스 스몰배치', info:'꿀, 잘 익은 과일향 · 45% ABV', price:'₩13,000', l1:3, l2:3 },
+        { name:'와일드 터키 101', info:'묵직한 단맛과 스파이스 · 50.5% ABV', price:'₩15,000', l1:3, l2:4 },
+      ]},
+      { key:'smoky-spicy', name:'스모키하고 스파이시한', en:'Smoky & Spicy', trait1:'SMOKE', trait2:'SPICE', icon:1, items:[
+        { name:'라프로익 10년', info:'짙은 피트, 요오드향 · 40% ABV', price:'₩16,000', l1:4, l2:3 },
+        { name:'탈리스커 10년', info:'훈연과 후추 스파이스 · 45.8% ABV', price:'₩15,000', l1:3, l2:4 },
+        { name:'부나하벤 12년', info:'은은한 피트, 바다내음 · 46.3% ABV', price:'₩17,000', l1:2, l2:2 },
+      ]},
+      { key:'light-smooth', name:'가볍고 부드러운', en:'Light & Smooth', trait1:'LIGHT', trait2:'SMOOTH', icon:2, items:[
+        { name:'글렌모렌지 오리지널', info:'시트러스, 부드러운 바닐라 · 40% ABV', price:'₩13,000', l1:3, l2:4 },
+        { name:'하이랜드 파크 12년', info:'헤더 꿀, 은은한 스모크 · 40% ABV', price:'₩15,000', l1:3, l2:3 },
+        { name:'발베니 더블우드 12년', info:'꿀과 오크의 균형 · 40% ABV', price:'₩16,000', l1:2, l2:4 },
+      ]},
+      { key:'dry-oaky', name:'드라이하고 오크향 짙은', en:'Dry & Oaky', trait1:'DRY', trait2:'OAK', icon:3, items:[
+        { name:'맥캘란 12년 셰리오크', info:'건과일, 짙은 오크 · 43% ABV', price:'₩19,000', l1:3, l2:4 },
+        { name:'라가불린 16년', info:'강렬한 피트와 오크 · 43% ABV', price:'₩22,000', l1:4, l2:4 },
+        { name:'올드 풀트니 17년', info:'짠내, 드라이 오크 피니시 · 46% ABV', price:'₩20,000', l1:4, l2:3 },
+      ]},
+    ]
+  },
+  cocktail: {
+    title: 'COCKTAIL',
+    filters: [
+      { key:'sweet', name:'달콤한', en:'Sweet', trait1:'SWEET', trait2:'FRUITY', icon:0, items:[
+        { name:'에스프레소 마티니', info:'커피와 카카오의 단맛 · 보드카 베이스', price:'₩15,000', l1:3, l2:2 },
+        { name:'사이드카', info:'오렌지 리큐르, 브랜디 · 새콤달콤', price:'₩14,000', l1:3, l2:3 },
+        { name:'다이커리', info:'라임, 럼, 설탕 시럽 · 클래식', price:'₩13,000', l1:2, l2:3 },
+      ]},
+      { key:'fresh-fizzy', name:'상큼하고 탄산있는', en:'Fresh & Fizzy', trait1:'FRESH', trait2:'FIZZY', icon:3, items:[
+        { name:'진 토닉', info:'주니퍼향과 청량한 탄산 · 진 베이스', price:'₩13,000', l1:4, l2:4 },
+        { name:'모히토', info:'라임, 민트, 소다 · 럼 베이스', price:'₩13,000', l1:4, l2:3 },
+        { name:'올드 큐바', info:'라임, 스파클링 와인 · 럼 베이스', price:'₩14,000', l1:3, l2:4 },
+      ]},
+      { key:'dry-strong', name:'드라이하고 강한', en:'Dry & Strong', trait1:'DRY', trait2:'STRONG', icon:2, items:[
+        { name:'마티니', info:'진, 드라이 베르무트 · 정통 드라이', price:'₩15,000', l1:4, l2:4 },
+        { name:'네그로니', info:'진, 캄파리, 스위트 베르무트 · 쌉싸름', price:'₩14,000', l1:3, l2:4 },
+        { name:'맨해튼', info:'라이 위스키, 베르무트 · 스트롱', price:'₩15,000', l1:3, l2:4 },
+      ]},
+      { key:'rich-creamy', name:'진하고 크리미한', en:'Rich & Creamy', trait1:'RICH', trait2:'CREAMY', icon:1, items:[
+        { name:'피나 콜라다', info:'코코넛 크림, 파인애플 · 럼 베이스', price:'₩14,000', l1:3, l2:4 },
+        { name:'브랜디 알렉산더', info:'카카오 리큐르, 크림 · 브랜디 베이스', price:'₩15,000', l1:4, l2:4 },
+        { name:'아이리시 커피', info:'위스키, 크림, 진한 커피', price:'₩13,000', l1:3, l2:3 },
+      ]},
+    ]
+  }
+};
+
+class Component extends DCLogic {
+  state = { screen: 'main', categoryKey: null, filterKey: null };
+
+  goMain = (e) => { e.preventDefault(); this.setState({ screen:'main', categoryKey:null, filterKey:null }); };
+  goWhiskey = (e) => { e.preventDefault(); this.setState({ screen:'filter', categoryKey:'whiskey', filterKey:null }); };
+  goCocktail = (e) => { e.preventDefault(); this.setState({ screen:'filter', categoryKey:'cocktail', filterKey:null }); };
+  goCrumbCategory = (e) => { e.preventDefault(); this.setState({ screen:'filter', filterKey:null }); };
+  selectFilter = (filterKey) => (e) => { e.preventDefault(); this.setState({ screen:'list', filterKey }); };
+
+  renderVals() {
+    const density = this.props.listDensity ?? 'comfortable';
+    const rowPadding = density === 'compact' ? '0.9rem' : '1.2rem';
+    const cardGap = density === 'compact' ? '8px' : '10px';
+    const animMs = this.props.transitionSpeed ?? 220;
+    const showEnglishSubtitle = this.props.showEnglishSubtitle ?? true;
+
+    const { screen, categoryKey, filterKey } = this.state;
+    const category = categoryKey ? MENU[categoryKey] : null;
+    const activeFilters = category
+      ? category.filters.map(f => ({
+          ...f, select: this.selectFilter(f.key),
+          ic0: f.icon === 0, ic1: f.icon === 1, ic2: f.icon === 2, ic3: f.icon === 3,
+        }))
+      : [];
+    const currentFilterRaw = category && filterKey
+      ? category.filters.find(f => f.key === filterKey)
+      : null;
+    const currentFilter = currentFilterRaw ? {
+      ...currentFilterRaw,
+      items: currentFilterRaw.items.map(d => ({ ...d, bars1: bars(d.l1), bars2: bars(d.l2) })),
+    } : null;
+
+    return {
+      isMain: screen === 'main',
+      isFilter: screen === 'filter',
+      isList: screen === 'list',
+      showCrumb: screen !== 'main',
+      crumbCategory: category ? category.title : null,
+      crumbCategoryColor: screen === 'filter' ? '#F3EFE6' : '#A79B85',
+      crumbFilter: currentFilter ? currentFilter.name : null,
+      categoryKey,
+      categoryTitle: category ? category.title : '',
+      bannerPlaceholder: categoryKey === 'whiskey' ? '위스키 진열장 사진' : '칵테일 바 사진',
+      activeFilters,
+      currentFilter,
+      itemCount: currentFilter ? currentFilter.items.length : 0,
+      goMain: this.goMain,
+      goWhiskey: this.goWhiskey,
+      goCocktail: this.goCocktail,
+      goCrumbCategory: this.goCrumbCategory,
+      rowPadding,
+      cardGap,
+      topPadding: '2rem',
+      animMs,
+      showEnglishSubtitle,
+    };
+  }
+}
+</script>
+</body>
+</html>
