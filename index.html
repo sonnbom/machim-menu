@@ -413,68 +413,273 @@
 ================================================================ */
 const MENU_DATA = {
   "위스키": {
-    "싱글몰트": [
-      { name: "글렌피딕 12년", nameEn: "Glenfiddich 12", price: "12,000원", desc: "서양배와 오크의 산뜻한 단맛", tag: "40%" },
-      { name: "맥캘란 12년 셰리오크", nameEn: "Macallan 12 Sherry Oak", price: "15,000원", desc: "건과일과 셰리향이 진한 균형감", tag: "43%" },
-      { name: "라프로익 10년", nameEn: "Laphroaig 10", price: "14,000원", desc: "강한 피트와 스모키, 호불호가 뚜렷한 개성", tag: "40%" }
+    "싱글몰트 · 스페이사이드": [
+      { name: "글렌그란트 12", nameEn: "Glen Grant 12Y", price: "15,000원", desc: "", tag: "" },
+      { name: "글렌그란트 15", nameEn: "Glen Grant 15Y", price: "20,000원", desc: "", tag: "" },
+      { name: "글렌그란트 18", nameEn: "Glen Grant 18Y", price: "35,000원", desc: "", tag: "" },
+      { name: "글렌로티스 12", nameEn: "Glenrothes 12Y", price: "15,000원", desc: "", tag: "" },
+      { name: "글렌로티스 메이커스컷", nameEn: "Glenrothes Maker's Cut", price: "22,000원", desc: "", tag: "" },
+      { name: "글렌알라키 12", nameEn: "GlenAllachie 12Y", price: "18,000원", desc: "", tag: "" },
+      { name: "글렌알라키 15", nameEn: "GlenAllachie 15Y", price: "26,000원", desc: "", tag: "" },
+      { name: "글렌알라키 10 CS (Batch12)", nameEn: "GlenAllachie 10Y CS", price: "24,000원", desc: "", tag: "" },
+      { name: "글렌파클라스 12", nameEn: "Glenfarclas 12Y", price: "17,000원", desc: "", tag: "" },
+      { name: "글렌파클라스 15", nameEn: "Glenfarclas 15Y", price: "23,000원", desc: "", tag: "" },
+      { name: "글렌파클라스 105", nameEn: "Glenfarclas 105", price: "20,000원", desc: "", tag: "" },
+      { name: "글렌피딕 12", nameEn: "Glenfiddich 12Y", price: "15,000원", desc: "", tag: "" },
+      { name: "글렌피딕 15", nameEn: "Glenfiddich 15Y", price: "19,000원", desc: "", tag: "" },
+      { name: "글렌피딕 18", nameEn: "Glenfiddich 18Y", price: "33,000원", desc: "", tag: "" },
+      { name: "더글렌리벳 12", nameEn: "The Glenlivet 12Y", price: "15,000원", desc: "", tag: "" },
+      { name: "더글렌리벳 15", nameEn: "The Glenlivet 15Y", price: "20,000원", desc: "", tag: "" },
+      { name: "더글렌리벳 18", nameEn: "The Glenlivet 18Y", price: "35,000원", desc: "", tag: "" },
+      { name: "맥켈란 12 더블캐스크", nameEn: "Macallan 12Y (Double Cask)", price: "16,000원", desc: "", tag: "" },
+      { name: "맥켈란 12 쉐리오크", nameEn: "Macallan 12Y (Sherry Oak)", price: "18,000원", desc: "", tag: "" },
+      { name: "맥켈란 15 더블캐스크", nameEn: "Macallan 15Y (Double Cask)", price: "30,000원", desc: "", tag: "" },
+      { name: "맥켈란 18 쉐리오크", nameEn: "Macallan 18Y (Sherry Oak)", price: "60,000원", desc: "", tag: "" },
+      { name: "몰트락 16", nameEn: "Mortlach 16Y", price: "26,000원", desc: "", tag: "" },
+      { name: "발베니 12 더블우드", nameEn: "Balvenie 12Y (DoubleWood)", price: "16,000원", desc: "", tag: "" },
+      { name: "발베니 12 아메리칸오크", nameEn: "Balvenie 12Y (American Oak)", price: "18,000원", desc: "", tag: "" },
+      { name: "발베니 12 싱글배럴", nameEn: "Balvenie 12Y (Single Barrel)", price: "22,000원", desc: "", tag: "" },
+      { name: "발베니 14 캐러비안캐스크", nameEn: "Balvenie 14Y (Caribbean Cask)", price: "25,000원", desc: "", tag: "" },
+      { name: "발베니 14 위크오브피트", nameEn: "Balvenie 14Y (Week of Peat)", price: "28,000원", desc: "", tag: "" },
+      { name: "발베니 16 프렌치오크", nameEn: "Balvenie 16Y (French Oak)", price: "36,000원", desc: "", tag: "" },
+      { name: "벤로막 10", nameEn: "Benromach 10Y", price: "15,000원", desc: "", tag: "" },
+      { name: "벤로막 15", nameEn: "Benromach 15Y", price: "25,000원", desc: "", tag: "" },
+      { name: "벤리악 12", nameEn: "Benriach 12Y", price: "16,000원", desc: "", tag: "" },
+      { name: "아벨라워 12", nameEn: "Aberlour 12Y", price: "20,000원", desc: "", tag: "" },
+      { name: "아벨라워 14", nameEn: "Aberlour 14Y", price: "24,000원", desc: "", tag: "" },
+      { name: "아벨라워 16", nameEn: "Aberlour 16Y", price: "33,000원", desc: "", tag: "" },
+      { name: "아벨라워 18", nameEn: "Aberlour 18Y", price: "40,000원", desc: "", tag: "" },
+      { name: "아벨라워 아부나흐", nameEn: "Aberlour A'bunadh", price: "27,000원", desc: "", tag: "" }
     ],
-    "블렌디드": [
-      { name: "시바스 리갈 12년", nameEn: "Chivas Regal 12", price: "10,000원", desc: "부드럽고 무난한 첫 위스키로 추천", tag: "40%" },
-      { name: "조니워커 블랙", nameEn: "Johnnie Walker Black", price: "9,000원", desc: "스모키함과 균형 잡힌 클래식", tag: "40%" }
+    "싱글몰트 · 하이랜드": [
+      { name: "글렌고인 12", nameEn: "Glengoyne 12Y", price: "15,000원", desc: "", tag: "" },
+      { name: "글렌고인 15", nameEn: "Glengoyne 15Y", price: "22,000원", desc: "", tag: "" },
+      { name: "글렌드로낙 12", nameEn: "GlenDronach 12Y", price: "16,000원", desc: "", tag: "" },
+      { name: "글렌드로낙 15", nameEn: "GlenDronach 15Y", price: "25,000원", desc: "", tag: "" },
+      { name: "글렌드로낙 18", nameEn: "GlenDronach 18Y", price: "40,000원", desc: "", tag: "" },
+      { name: "글렌모렌지 12 라산타", nameEn: "Glenmorangie Lasanta 12Y", price: "16,000원", desc: "", tag: "" },
+      { name: "글렌모렌지 14 퀸타루반", nameEn: "Glenmorangie Quinta Ruban 14Y", price: "19,000원", desc: "", tag: "" },
+      { name: "글렌모렌지 16 넥타", nameEn: "Glenmorangie Nectar 16Y", price: "22,000원", desc: "", tag: "" },
+      { name: "글렌모렌지 시그넷", nameEn: "Glenmorangie Signet", price: "40,000원", desc: "", tag: "" },
+      { name: "달모어 12", nameEn: "Dalmore 12Y", price: "20,000원", desc: "", tag: "" },
+      { name: "달모어 15", nameEn: "Dalmore 15Y", price: "30,000원", desc: "", tag: "" },
+      { name: "달모어 시가몰트", nameEn: "Dalmore Cigar Malt", price: "35,000원", desc: "", tag: "" },
+      { name: "달위니 15", nameEn: "Dalwhinnie 15Y", price: "18,000원", desc: "", tag: "" },
+      { name: "발블레어 12", nameEn: "Balblair 12Y", price: "18,000원", desc: "", tag: "" },
+      { name: "아녹 12", nameEn: "AnCnoc 12Y", price: "15,000원", desc: "", tag: "" },
+      { name: "에버펠디 12", nameEn: "Aberfeldy 12Y", price: "15,000원", desc: "", tag: "" },
+      { name: "에버펠디 16", nameEn: "Aberfeldy 16Y", price: "18,000원", desc: "", tag: "" },
+      { name: "오반 14", nameEn: "Oban 14Y", price: "22,000원", desc: "", tag: "" },
+      { name: "올드풀트니 12", nameEn: "Old Pulteney", price: "15,000원", desc: "", tag: "" },
+      { name: "울프번 몰벤", nameEn: "Wolfburn Morven", price: "15,000원", desc: "", tag: "" }
     ],
-    "버번": [
-      { name: "메이커스 마크", nameEn: "Maker's Mark", price: "10,000원", desc: "부드러운 바닐라와 캐러멜", tag: "45%" },
-      { name: "우드포드 리저브", nameEn: "Woodford Reserve", price: "12,000원", desc: "묵직한 바디감과 스파이시함", tag: "43.2%" }
+    "싱글몰트 · 아일라": [
+      { name: "라가불린 16", nameEn: "Lagavulin 16Y", price: "26,000원", desc: "", tag: "" },
+      { name: "라프로익 10", nameEn: "Laphroaig 10Y", price: "15,000원", desc: "", tag: "" },
+      { name: "라프로익 쿼터캐스크", nameEn: "Laphroaig Quarter Cask", price: "18,000원", desc: "", tag: "" },
+      { name: "보모어 12", nameEn: "Bowmore 12Y", price: "15,000원", desc: "", tag: "" },
+      { name: "보모어 15", nameEn: "Bowmore 15Y", price: "23,000원", desc: "", tag: "" },
+      { name: "보모어 18", nameEn: "Bowmore 18Y", price: "32,000원", desc: "", tag: "" },
+      { name: "부나하벤 12", nameEn: "Bunnahabhain 12Y", price: "18,000원", desc: "", tag: "" },
+      { name: "브룩라디 더 클래식라디", nameEn: "Bruichladdich Classic Laddie", price: "20,000원", desc: "", tag: "" },
+      { name: "아드벡 10", nameEn: "Ardbeg 10Y", price: "18,000원", desc: "", tag: "" },
+      { name: "아드벡 안오", nameEn: "Ardbeg An Oa", price: "20,000원", desc: "", tag: "" },
+      { name: "아드벡 우거다일", nameEn: "Ardbeg Uigeadail", price: "25,000원", desc: "", tag: "" },
+      { name: "아드벡 코리브레칸", nameEn: "Ardbeg Corryvreckan", price: "28,000원", desc: "", tag: "" },
+      { name: "옥토모어 15.1", nameEn: "Octomore 15.1", price: "60,000원", desc: "", tag: "" },
+      { name: "옥토모어 15.2", nameEn: "Octomore 15.2", price: "65,000원", desc: "", tag: "" },
+      { name: "포트샬롯 10", nameEn: "Port Charlotte 10Y", price: "24,000원", desc: "", tag: "" },
+      { name: "포트샬롯 아일라 2014", nameEn: "Port Charlotte Islay Barley 2014", price: "28,000원", desc: "", tag: "" },
+      { name: "쿨일라 12", nameEn: "Caol Ila 12Y", price: "16,000원", desc: "", tag: "" },
+      { name: "킬호만 사닉", nameEn: "Kilchoman Sanaig", price: "20,000원", desc: "", tag: "" },
+      { name: "킬호만 로크곰", nameEn: "Kilchoman Loch Gorm", price: "30,000원", desc: "", tag: "" }
     ],
-    "그 외 위스키": [
-      { name: "야마자키 12년", nameEn: "Yamazaki 12", price: "20,000원", desc: "일본 위스키 특유의 섬세한 밸런스", tag: "43%" },
-      { name: "히비키 하모니", nameEn: "Hibiki Harmony", price: "18,000원", desc: "꽃향과 꿀향이 어우러진 블렌딩", tag: "43%" }
+    "싱글몰트 · 섬 지역": [
+      { name: "아란 10", nameEn: "Arran 10Y", price: "18,000원", desc: "", tag: "" },
+      { name: "아란 소테른캐스크", nameEn: "Arran Sauternes Cask", price: "24,000원", desc: "", tag: "" },
+      { name: "아란 아마로네캐스크", nameEn: "Arran Amarone Cask", price: "24,000원", desc: "", tag: "" },
+      { name: "아란 쉐리캐스크", nameEn: "Arran Sherry Cask", price: "26,000원", desc: "", tag: "" },
+      { name: "아란 마크리무어 CS", nameEn: "Arran Machrie Moor CS", price: "26,000원", desc: "", tag: "" },
+      { name: "라그 코리크라비", nameEn: "Lagg Corriecravie Edition", price: "27,000원", desc: "", tag: "" },
+      { name: "탈리스커 10", nameEn: "Talisker 10Y", price: "15,000원", desc: "", tag: "" },
+      { name: "탈리스커 스톰", nameEn: "Talisker Storm", price: "17,000원", desc: "", tag: "" },
+      { name: "하이랜드파크 12", nameEn: "Highland Park 12Y", price: "15,000원", desc: "", tag: "" }
+    ],
+    "싱글몰트 · 캠벨타운": [
+      { name: "글렌스코샤 더블캐스크", nameEn: "Glen Scotia Double Cask", price: "18,000원", desc: "", tag: "" },
+      { name: "글렌스코샤 15", nameEn: "Glen Scotia 15Y", price: "25,000원", desc: "", tag: "" },
+      { name: "글렌스코샤 빅토리아나", nameEn: "Glen Scotia Victoriana", price: "30,000원", desc: "", tag: "" }
+    ],
+    "싱글몰트 · 아일랜드": [
+      { name: "레드브레스트 15", nameEn: "Redbreast 15Y", price: "25,000원", desc: "", tag: "" }
+    ],
+    "싱글몰트 · 대만": [
+      { name: "카발란 디스틸러리셀렉트", nameEn: "Kavalan Distillery Select", price: "16,000원", desc: "", tag: "" },
+      { name: "카발란 클래식", nameEn: "Kavalan Classic", price: "25,000원", desc: "", tag: "" },
+      { name: "카발란 솔리스트 포트캐스크", nameEn: "Kavalan Solist (Port Cask)", price: "42,000원", desc: "", tag: "" },
+      { name: "카발란 솔리스트 올로로소 쉐리캐스크", nameEn: "Kavalan Solist (Oloroso Sherry Cask)", price: "42,000원", desc: "", tag: "" },
+      { name: "카발란 솔리스트 비노바리끄", nameEn: "Kavalan Solist (Vinho Barrique)", price: "45,000원", desc: "", tag: "" }
+    ],
+    "싱글몰트 · 일본": [
+      { name: "닛카 요이치 싱글몰트", nameEn: "Yoichi Single Malt", price: "17,000원", desc: "", tag: "" },
+      { name: "닛카 미야기쿄 싱글몰트", nameEn: "Miyagikyo Single Malt", price: "17,000원", desc: "", tag: "" },
+      { name: "닛카 타케츠루 퓨어몰트", nameEn: "Taketsuru Pure Malt", price: "17,000원", desc: "", tag: "" },
+      { name: "히비키 하모니", nameEn: "Hibiki Harmony", price: "20,000원", desc: "", tag: "" }
+    ],
+    "버번위스키": [
+      { name: "1792 스몰배치", nameEn: "1792 Small Batch", price: "12,000원", desc: "", tag: "" },
+      { name: "포 로지스 스몰배치", nameEn: "Four Roses Small Batch", price: "13,000원", desc: "", tag: "" },
+      { name: "포 로지스 싱글배럴", nameEn: "Four Roses Single Barrel", price: "15,000원", desc: "", tag: "" },
+      { name: "베이질 헤이든", nameEn: "Basil Hayden", price: "13,000원", desc: "", tag: "" },
+      { name: "와일드터키 레어브리드", nameEn: "Wild Turkey Rare Breed", price: "16,000원", desc: "", tag: "" },
+      { name: "러셀 리저브 10", nameEn: "Russell's Reserve 10Y", price: "14,000원", desc: "", tag: "" },
+      { name: "러셀 리저브 싱글배럴", nameEn: "Russell's Reserve Single Barrel", price: "17,000원", desc: "", tag: "" },
+      { name: "우드포드리저브", nameEn: "Woodford Reserve", price: "15,000원", desc: "", tag: "" },
+      { name: "우드포드리저브 더블오크", nameEn: "Woodford Reserve (Double Oaked)", price: "21,000원", desc: "", tag: "" },
+      { name: "이글레어 10", nameEn: "Eagle Rare 10Y", price: "19,000원", desc: "", tag: "" },
+      { name: "믹터스 사워매쉬", nameEn: "Michter's Sour Mash", price: "16,000원", desc: "", tag: "" },
+      { name: "노아스밀", nameEn: "Noah's Mill", price: "25,000원", desc: "", tag: "" },
+      { name: "로완스 크릭", nameEn: "Rowan's Creek", price: "20,000원", desc: "", tag: "" },
+      { name: "윌렛 팟스틸 버번", nameEn: "Willett Pot Still (Reserve)", price: "23,000원", desc: "", tag: "" },
+      { name: "엔젤스 앤비", nameEn: "Angel's Envy", price: "15,000원", desc: "", tag: "" }
+    ],
+    "라이위스키": [
+      { name: "와일드터키 라이", nameEn: "Wild Turkey Rye", price: "11,000원", desc: "", tag: "" },
+      { name: "불렛라이", nameEn: "Bulleit Rye", price: "13,000원", desc: "", tag: "" },
+      { name: "윌렛 라이", nameEn: "Willett Rye", price: "29,000원", desc: "", tag: "" }
     ]
   },
 
   "칵테일": {
     "시그니처": [
-      { name: "바 마침 시그니처", nameEn: "Bar Machim Signature", price: "16,000원", desc: "위스키 베이스, 이 곳에서만 만나는 한 잔", tag: "Signature" },
-      { name: "올드패션드 트위스트", nameEn: "Old Fashioned Twist", price: "15,000원", desc: "클래식에 오렌지 비터를 더한 변주", tag: "Signature" }
+      { name: "! 느낌표", nameEn: "", price: "20,000원", desc: "보드카, 레몬사워, 홍차리큐르, 블랙 커런트, 약간의 탄산 · 새콤달콤 쌉쌀한 맛 경쾌한 목넘김", tag: "Signature" },
+      { name: ", 쉼표", nameEn: "", price: "22,000원", desc: "버번, 자몽, 라즈베리, 레몬 · 천천히 즐기는 버번과 베리의 비터스윗사워한 조화", tag: "Signature" },
+      { name: ". 마침표", nameEn: "", price: "22,000원", desc: "버번위스키, 오렌지리큐르, 허브리큐르, 살구리큐르 · 마침에서의 진한 마무리 한 잔", tag: "Signature" },
+      { name: "Congratulations", nameEn: "", price: "22,000원", desc: "버터스카치, 헤이즐넛, 커피리큐르, 우유, 크림 · 특별한 날, 당신을 위한 케이크 칵테일 (버터크림/딸기 중 선택 가능)", tag: "Signature" },
+      { name: "A' 에이'", nameEn: "", price: "20,000원", desc: "오렌지리큐르, 애플시럽, 아몬드리큐르, 탄산 · 부드러운 한 모금 속 달달한 종합과일세트", tag: "Signature" },
+      { name: "(B) (비)", nameEn: "", price: "22,000원", desc: "슬로진, 스윗베르무트, 드라이베르무트, 비터 · 상쾌한 화사함 속에 감싸진 녹진함", tag: "Signature" },
+      { name: "Ċ 씨", nameEn: "", price: "22,000원", desc: "사과브랜디, 허브리큐르, 라임즙, 레몬 · 사과와 허브의 우아한 조합과 상큼한 끝맺음", tag: "Signature" }
     ],
-    "클래식": [
-      { name: "올드 패션드", nameEn: "Old Fashioned", price: "14,000원", desc: "위스키 칵테일의 정석", tag: "위스키 베이스" },
-      { name: "마가리타", nameEn: "Margarita", price: "13,000원", desc: "테킬라와 라임의 산뜻한 조화", tag: "테킬라 베이스" },
-      { name: "모히토", nameEn: "Mojito", price: "13,000원", desc: "민트와 라임이 상쾌한 여름 칵테일", tag: "럼 베이스" }
+    "강렬한 클래식": [
+      { name: "올드패션드", nameEn: "Old Fashioned", price: "18,000원", desc: "설탕과 비터, 위스키만으로 완성하는 간결한 클래식 칵테일", tag: "" },
+      { name: "갓파더", nameEn: "Godfather", price: "18,000원", desc: "아마레또와 위스키가 부드럽게 어우러진 강하지만 유연한 한 잔", tag: "" },
+      { name: "러스티네일", nameEn: "Rusty Nail", price: "18,000원", desc: "꿀 향의 드람뷔와 위스키가 어우러진 고전 칵테일", tag: "" },
+      { name: "네그로니", nameEn: "Negroni", price: "18,000원", desc: "진, 캄파리, 스위트 베르무트의 쌉쌀한 조화", tag: "" },
+      { name: "불바르디에", nameEn: "Boulevardier", price: "18,000원", desc: "위스키와 캄파리가 어우러진 묵직한 스타일의 칵테일", tag: "" },
+      { name: "행키팽키", nameEn: "Hanky Panky", price: "20,000원", desc: "달콤쌉쌀하고 복합적인 허브향이 조화롭게 어우러진 한 잔", tag: "" },
+      { name: "세저락", nameEn: "Sazerac", price: "20,000원", desc: "페르노와 비터의 강렬한 향이 도드라지는 뉴올리언스 클래식 칵테일", tag: "" },
+      { name: "뷰까레", nameEn: "Vieux Carré", price: "20,000원", desc: "라이위스키와 꼬냑, 스위트 베르무트의 복합적인 조화", tag: "" },
+      { name: "마티니", nameEn: "Martini", price: "20,000원", desc: "드라이 진과 베르무트의 날카로운 조화. 미니멀의 정수", tag: "" },
+      { name: "베스퍼마티니", nameEn: "Vesper Martini", price: "20,000원", desc: "진, 보드카, 릴레 블랑의 블렌딩. 마티니와 첫 만남을 가지기에 좋아요", tag: "" },
+      { name: "맨해튼", nameEn: "Manhattan", price: "20,000원", desc: "아메리칸 위스키와 스위트 베르무트의 관능적이고 강렬한 조화", tag: "" },
+      { name: "로브로이", nameEn: "Rob Roy", price: "20,000원", desc: "스카치 위스키와 스위트 베르무트의 강렬한 조화", tag: "" },
+      { name: "리틀 이탈리", nameEn: "Little Italy", price: "20,000원", desc: "맨해튼에 향긋하고 쌉싸름한 이태리의 풍미를 더한 칵테일", tag: "" },
+      { name: "민트줄렙", nameEn: "Mint Julep", price: "20,000원", desc: "민트 향과 버번의 어울림. 시원하고 단순한 기분좋은 칵테일", tag: "" },
+      { name: "프렌치커넥션", nameEn: "French Connection", price: "22,000원", desc: "꼬냑과 아마레또가 만든 묵직하고 부드러운 달콤함", tag: "" }
     ],
-    "무알콜 (목테일)": [
-      { name: "버진 모히토", nameEn: "Virgin Mojito", price: "9,000원", desc: "알콜 없이 즐기는 상쾌한 민트향", tag: "논알콜" },
-      { name: "시트러스 스프리츠", nameEn: "Citrus Spritz", price: "9,000원", desc: "자몽과 탄산의 가벼운 한 잔", tag: "논알콜" }
+    "깔끔청량": [
+      { name: "하우스 위스키하이볼", nameEn: "Whisky Highball", price: "16,000원", desc: "위스키 본연의 맛을 가볍게 즐기는 청량한 한 잔 (모든 위스키는 잔 가격에 5,000원 추가 시 하이볼로 변경 가능)", tag: "" },
+      { name: "진토닉", nameEn: "Gin and Tonic", price: "18,000원", desc: "쌉쌀함과 상쾌함이 공존하는 클래식 진 칵테일", tag: "" },
+      { name: "진피즈", nameEn: "Gin Fizz", price: "18,000원", desc: "톡톡튀는 탄산과 시트러스 향의 클래식 진 칵테일", tag: "" },
+      { name: "진리키", nameEn: "Gin Rickey", price: "18,000원", desc: "라임과 소다. 가장 산뜻한 진 칵테일", tag: "" },
+      { name: "보스턴쿨러", nameEn: "Boston Cooler", price: "16,000원", desc: "진저에일과 레몬이 어우러진 산뜻한 한 잔", tag: "" },
+      { name: "스푸모니", nameEn: "Spumoni", price: "18,000원", desc: "자몽과 토닉의 쌉쌀함이 매력적인 라이트 칵테일", tag: "" },
+      { name: "아메리카노", nameEn: "Americano", price: "18,000원", desc: "오렌지 필의 쌉쌀함과 허브리큐르의 조화", tag: "" },
+      { name: "모스코뮬", nameEn: "Moscow Mule", price: "20,000원", desc: "보드카 베이스, 진저에일과 라임의 조화에서 나오는 시원함", tag: "" },
+      { name: "아페롤스프리츠", nameEn: "Aperol Spritz", price: "20,000원", desc: "오렌지 리큐르의 은은한 단맛과 다양한 시트러스의 청량함", tag: "" }
+    ],
+    "강렬한 새콤달콤": [
+      { name: "다이키리", nameEn: "Daiquiri", price: "18,000원", desc: "라임과 럼의 산뜻한 밸런스가 매력적인 클래식 칵테일 (프로즌 +2,000원)", tag: "" },
+      { name: "페이퍼플레인", nameEn: "Paper Plane", price: "18,000원", desc: "오렌지 리큐르와 허브의 쌉쌀함이 조화를 이루는 현대적인 한 잔", tag: "" },
+      { name: "다크앤스토미", nameEn: "Dark 'N' Stormy", price: "18,000원", desc: "다크 럼과 진저의 강렬한 청량함이 돋보이는 어두운 폭풍 같은 한 잔", tag: "" },
+      { name: "허리케인", nameEn: "Hurricane", price: "20,000원", desc: "진한 럼 베이스에 패션프루트와 오렌지, 라임으로 맛을 낸 칵테일", tag: "" },
+      { name: "롱아일랜드아이스티", nameEn: "Long Island Iced Tea", price: "20,000원", desc: "레몬 아이스티로 위장한 다양한 술과 콜라의 예상치 못한 강렬함", tag: "" },
+      { name: "파우스트", nameEn: "Faust", price: "20,000원", desc: "묵직한 코코넛 향과 라임, 블랙베리의 새콤함, 럼의 존재감을 겹겹이 쌓은 칵테일", tag: "" },
+      { name: "카타르시스", nameEn: "Catharsis", price: "20,000원", desc: "라임의 상큼함, 아몬드 리큐르의 달콤함과 럼의 강함이 절묘한 칵테일", tag: "" },
+      { name: "페니실린", nameEn: "Penicillin", price: "22,000원", desc: "스모키한 위스키, 생강, 레몬의 강렬한 조화", tag: "" }
+    ],
+    "상큼달콤": [
+      { name: "샌디", nameEn: "Shandy", price: "16,000원", desc: "맥주에 레모네이드를 더한, 청량하고 가벼운 한 잔", tag: "" },
+      { name: "보치볼", nameEn: "Bocce Ball", price: "18,000원", desc: "오렌지와 체리 향, 은은한 너트향의 부드러운 한 잔", tag: "" },
+      { name: "쿠바리브레", nameEn: "Cuba Libre", price: "18,000원", desc: "럼, 라임, 콜라가 어우러진 자유를 담은 칵테일", tag: "" },
+      { name: "피치크러쉬", nameEn: "Peach Crush", price: "18,000원", desc: "복숭아의 달콤함과 크랜베리의 상큼이 어우러진 칵테일", tag: "" },
+      { name: "레몬드랍", nameEn: "Lemon Drop", price: "18,000원", desc: "깔끔한 보드카 베이스에 홈메이드 사워와 레몬의 상큼한 한 잔", tag: "" },
+      { name: "엘 디아블로", nameEn: "El Diablo", price: "18,000원", desc: "데킬라, 블랙베리, 진저의 시원함이 있는 칵테일", tag: "" },
+      { name: "코스모폴리탄", nameEn: "Cosmopolitan", price: "18,000원", desc: "크랜베리와 라임의 조화가 돋보이는 도시적인 한 잔", tag: "" },
+      { name: "애플마티니", nameEn: "Apple Martini", price: "20,000원", desc: "달콤한 사과향과 라임의 산뜻하고 경쾌한 맛", tag: "" },
+      { name: "피치버번", nameEn: "Peach Bourbon", price: "20,000원", desc: "복숭아의 과일향과 버번의 존재감이 조화를 이루는 한 잔", tag: "" },
+      { name: "모히또", nameEn: "Mojito", price: "20,000원", desc: "라임과 민트가 어우러진 상큼하고 산뜻한 칵테일", tag: "" },
+      { name: "피나콜라다", nameEn: "Piña Colada", price: "18,000원", desc: "크리미한 코코넛, 파인애플, 달콤하고 부드러운 트로피컬 칵테일", tag: "" },
+      { name: "잉글리시가든", nameEn: "English Garden", price: "18,000원", desc: "진 베이스에 엘더플라워, 사과, 라임을 활용한 상큼하고 청량한 칵테일", tag: "" },
+      { name: "정글버드", nameEn: "Jungle Bird", price: "20,000원", desc: "다크럼, 파인애플, 라임의 달콤쌉싸름한 이국적인 칵테일", tag: "" },
+      { name: "싱가폴슬링", nameEn: "Singapore Sling", price: "20,000원", desc: "진, 체리, 파인애플, 허브리큐르가 복합적으로 어우러진 클래식 칵테일", tag: "" }
+    ],
+    "달콤달콤": [
+      { name: "베일리스밀크", nameEn: "Bailey's Milk", price: "18,000원", desc: "부드럽고 달콤한 아이리쉬 크림 칵테일", tag: "" },
+      { name: "깔루아밀크", nameEn: "Kahlúa Milk", price: "18,000원", desc: "달콤한 커피향이 어우러진 크리미한 칵테일", tag: "" },
+      { name: "그래스하퍼", nameEn: "Grasshopper", price: "18,000원", desc: "민트와 초콜릿이 어우러진 달콤한 디저트 칵테일", tag: "" }
+    ],
+    "묵직달콤": [
+      { name: "블랙/화이트 러시안", nameEn: "Black/White Russian", price: "18,000원", desc: "커피 리큐르와 크림이 어우러진 달콤하고 묵직한 한 잔", tag: "" },
+      { name: "에스프레소 마티니", nameEn: "Espresso Martini", price: "18,000원", desc: "에스프레소의 향긋하고 쌉쌀한 여운이 단맛과 균형을 이루는 칵테일", tag: "" },
+      { name: "브랜디 알렉산더", nameEn: "Brandy Alexander", price: "20,000원", desc: "브랜디와 카카오리큐르, 크림이 어우러진 부드러운 칵테일", tag: "" },
+      { name: "카페아모레", nameEn: "Café Amore", price: "20,000원", desc: "커피와 아몬드 향이 감도는, 부드러운 칵테일", tag: "" },
+      { name: "비엔비", nameEn: "B&B", price: "22,000원", desc: "브랜디와 베네딕틴이 어우러진 따뜻한 단 맛의 클래식", tag: "" },
+      { name: "아이리쉬 카밤", nameEn: "Irish Car Bomb", price: "20,000원", desc: "기네스에 아이리쉬 위스키, 베일리스를 떨어뜨려 마시는 칵테일", tag: "" }
+    ],
+    "상큼깔끔": [
+      { name: "김렛", nameEn: "Gimlet", price: "18,000원", desc: "라임과 진의 균형감과 새콤함이 돋보이는 클래식한 한 잔", tag: "" },
+      { name: "마가리타", nameEn: "Margarita", price: "18,000원", desc: "데킬라와 라임, 오렌지 리큐르의 또렷한 산미와 짜릿함 (프로즌 +2,000원)", tag: "" },
+      { name: "화이트레이디", nameEn: "White Lady", price: "18,000원", desc: "진, 오렌지 리큐르, 레몬의 상큼하고 우아한 조화", tag: "" },
+      { name: "사우스사이드", nameEn: "Southside", price: "20,000원", desc: "민트와 라임이 어우러진 산뜻하고 시원한 진 칵테일", tag: "" },
+      { name: "에비에이션", nameEn: "Aviation", price: "20,000원", desc: "진과 바이올렛 리큐르, 레몬의 플로럴한 향과 새콤함", tag: "" },
+      { name: "사이드카", nameEn: "Sidecar", price: "22,000원", desc: "브랜디 베이스에 레몬이 더해진 묵직하고 새콤한 칵테일", tag: "" }
     ]
   },
 
   "그 외 주류": {
-    "하이볼": [
-      { name: "클래식 하이볼", nameEn: "Classic Highball", price: "11,000원", desc: "위스키와 탄산의 깔끔한 조합", tag: "" },
-      { name: "유자 하이볼", nameEn: "Yuzu Highball", price: "12,000원", desc: "유자향이 은은하게 더해진 하이볼", tag: "" }
+    "꼬냑 & 깔바도스": [
+      { name: "레미마틴 VSOP", nameEn: "Rémy Martin VSOP", price: "18,000원", desc: "", tag: "" },
+      { name: "헤네시 VSOP", nameEn: "Hennessy VSOP", price: "15,000원", desc: "", tag: "" },
+      { name: "헤네시 XO", nameEn: "Hennessy XO", price: "46,000원", desc: "", tag: "" },
+      { name: "볼라 VSOP", nameEn: "Boulard VSOP", price: "13,000원", desc: "", tag: "" },
+      { name: "볼라 XO", nameEn: "Boulard XO", price: "20,000원", desc: "", tag: "" }
     ],
-    "맥주": [
-      { name: "생맥주", nameEn: "Draft Beer", price: "6,000원", desc: "", tag: "" },
-      { name: "수입 병맥주", nameEn: "Imported Bottle Beer", price: "7,000원", desc: "", tag: "" }
+    "진": [
+      { name: "고든스", nameEn: "Gordon's", price: "", desc: "", tag: "" },
+      { name: "비피터 24", nameEn: "Beefeater 24", price: "", desc: "", tag: "" },
+      { name: "넘버 3 런던 드라이진", nameEn: "No.3 London Dry Gin", price: "", desc: "", tag: "" },
+      { name: "탱커레이 넘버 10", nameEn: "Tanqueray No.10", price: "", desc: "", tag: "" },
+      { name: "더 보타니스트", nameEn: "The Botanist", price: "", desc: "", tag: "" },
+      { name: "핸드릭스", nameEn: "Hendrick's", price: "11,000원", desc: "", tag: "" },
+      { name: "몽키 47", nameEn: "Monkey 47", price: "13,000원", desc: "", tag: "" }
     ],
-    "와인": [
-      { name: "하우스 레드와인 (글라스)", nameEn: "House Red Wine (Glass)", price: "9,000원", desc: "", tag: "" },
-      { name: "하우스 화이트와인 (글라스)", nameEn: "House White Wine (Glass)", price: "9,000원", desc: "", tag: "" }
-    ],
-    "사케": [
-      { name: "준마이 긴죠 (1합)", nameEn: "Junmai Ginjo", price: "12,000원", desc: "부드럽고 은은한 쌀 향", tag: "" }
+    "럼": [
+      { name: "디플로마티코 만투아노", nameEn: "Diplomático Mantuano", price: "11,000원", desc: "", tag: "" },
+      { name: "디플로마티코 익스클루시바", nameEn: "Diplomático Reserva Exclusiva", price: "15,000원", desc: "", tag: "" }
     ]
   },
 
-  "음식류": {
-    "안주": [
-      { name: "트러플 감자튀김", nameEn: "Truffle Fries", price: "9,000원", desc: "트러플 오일 향 가득한 감자튀김", tag: "" },
-      { name: "치즈 플래터", nameEn: "Cheese Platter", price: "18,000원", desc: "3종 치즈와 견과, 크래커 구성", tag: "" },
-      { name: "육포", nameEn: "Beef Jerky", price: "12,000원", desc: "위스키와 잘 어울리는 클래식 안주", tag: "" }
+  "논알콜 · 안주": {
+    "논알콜음료": [
+      { name: "유자허니블룸", nameEn: "Yuzu Honey Bloom", price: "18,000원", desc: "유자와 레몬의 상큼달콤함을 꿀의 포근한 단 맛이 부드럽게 감싸는 한 잔", tag: "논알콜" },
+      { name: "피-칫!", nameEn: "Pi-chit!", price: "20,000원", desc: "달달한 복숭아에 오렌지의 햇살과 레몬의 밝음을 더한 한 잔", tag: "논알콜" },
+      { name: "리자몽", nameEn: "Lijamong", price: "18,000원", desc: "리치, 자몽의 과일 뉘앙스를 청량한 탄산으로 산뜻하게 즐길 수 있는 한 잔", tag: "논알콜" },
+      { name: "샤케라또", nameEn: "Shakerato (with Condensed Milk)", price: "18,000원", desc: "진한 에스프레소에 연유와 시럽을 더해 차갑게 셰이크한 달콤한 한 잔", tag: "논알콜" },
+      { name: "모스코뮬 논 알콜버전", nameEn: "Moscow Mule", price: "18,000원", desc: "진저에일과 라임으로 시원하고 청량하게 즐길 수 있는 한 잔", tag: "논알콜" },
+      { name: "피나콜라다 논 알콜버전", nameEn: "Piña Colada", price: "18,000원", desc: "파인애플의 달콤함과 코코넛의 크리미함을 슬러시로 즐길 수 있는 한 잔", tag: "논알콜" },
+      { name: "모히또 논 알콜버전", nameEn: "Mojito", price: "20,000원", desc: "라임과 민트가 어우러진 상큼하고 산뜻한 칵테일", tag: "논알콜" },
+      { name: "만다린 소다", nameEn: "Mandarin Soda", price: "20,000원", desc: "오렌지, 자몽 라임 등 각종 시트러스와 패션프루트의 새콤달콤한 청량함", tag: "논알콜" },
+      { name: "핫 진저 밀크티", nameEn: "Hot Ginger Milk Tea", price: "20,000원", desc: "생강의 알싸함과 달달한 꿀, 부드러운 우유의 따뜻한 조합", tag: "논알콜" }
     ],
-    "스낵 · 디저트": [
-      { name: "믹스넛", nameEn: "Mixed Nuts", price: "6,000원", desc: "", tag: "" },
-      { name: "초콜릿", nameEn: "Chocolate", price: "7,000원", desc: "", tag: "" }
+    "안주": [
+      { name: "바닐라 아이스크림", nameEn: "Vanilla Ice cream", price: "5,000원", desc: "달콤한 바닐라 아이스크림 위에 초콜릿 또는 메이플 시럽을 뿌려드립니다", tag: "" },
+      { name: "미니스낵", nameEn: "Mini Snacks", price: "6,000원", desc: "가볍게 즐기기 좋은 스낵 3종을 소담하게 담았습니다", tag: "" },
+      { name: "에그샌드위치", nameEn: "Egg Sandwiches", price: "8,000원", desc: "부드러운 에그필링을 채운 든든한 모닝빵 샌드위치입니다", tag: "" },
+      { name: "마리네이드 올리브", nameEn: "Marinated Olives", price: "11,000원", desc: "직접 마리네이드한 올리브에 벨루베 치즈를 곁들였습니다", tag: "" },
+      { name: "나초", nameEn: "Nacho", price: "13,000원", desc: "나초에 치즈소스와 살사소스를 곁들인 클래식한 스낵입니다", tag: "" },
+      { name: "육포세트", nameEn: "Beef Jerky & Cracker", price: "15,000원", desc: "육포와 견과류, 크래커를 함께 즐길 수 있는 간단한 세트입니다", tag: "" },
+      { name: "치즈 플래터", nameEn: "Cheese Platter", price: "20,000원", desc: "다섯 가지 치즈와 크래커로 구성된 플래터입니다", tag: "" }
     ]
   }
 };
